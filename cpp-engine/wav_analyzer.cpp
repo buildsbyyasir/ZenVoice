@@ -2,6 +2,7 @@
 // Supports uncompressed 16-bit PCM WAV. This is signal-level analysis, not speech recognition.
 // Build: g++ -std=c++20 -O2 -Wall -Wextra -pedantic wav_analyzer.cpp -o wav_analyzer
 // Run:   ./wav_analyzer recording.wav
+#include <iterator>
 #include <cmath>
 #include <cstdint>
 #include <fstream>
