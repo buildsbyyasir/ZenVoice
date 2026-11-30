@@ -2,7 +2,7 @@
 
 A billing workspace for customer records, invoice lifecycles, line items, payment tracking, subscriptions, and customer self-service.
 
-**Status:** Functional portfolio MVP scaffold with tenant-scoped records, account registration/login, configurable workflow transitions, related records, activity history, dashboard metrics, and responsive web UI. It is not represented as a hardened enterprise production service.
+**Status:** Functional MVP with tenant-scoped records, account registration/login, configurable workflow transitions, related records, activity history, dashboard metrics, and responsive web UI. It is not represented as a hardened enterprise production service.
 
 ## Product scope
 
@@ -97,9 +97,9 @@ bash scripts/push-to-github.sh https://github.com/YOUR_USERNAME/ZenVoice.git
 
 The domain tool is implemented in a dedicated FastAPI service under `python-service/`. The NestJS API authenticates the user and forwards the validated tool request to that private service.
 
-## Reference and independence
+## Project independence
 
-Reference product: https://zenvoice.io/. This repository is an independent portfolio implementation of similar problem areas and workflows. It is not affiliated with, endorsed by, or a copy of the reference company. No proprietary source code, logo, or private assets are included.
+This codebase is developed independently and is not affiliated with or endorsed by any third-party company. It uses its own implementation and does not include third-party proprietary source code, logos, or private assets.
 
 Stripe integration is optional and must use a server-side Stripe secret key. Never expose Stripe credentials in the browser or commit them. The PDF endpoint can also produce a document from explicitly supplied invoice data.
 
