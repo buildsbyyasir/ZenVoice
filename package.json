@@ -1,0 +1,30 @@
+{
+  "name": "zenvoice",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,WEB \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm --workspace backend run start:dev",
+    "dev:web": "npm --workspace frontend run dev",
+    "build": "npm run build --workspace backend && npm run build --workspace frontend",
+    "test": "npm run test --workspace backend",
+    "db:generate": "npm run prisma:generate --workspace backend",
+    "db:migrate": "npm run prisma:migrate --workspace backend",
+    "db:seed": "npm run prisma:seed --workspace backend",
+    "python:install": "python -m pip install -r python-service/requirements.txt",
+    "python:dev": "python -m uvicorn app.main:app --app-dir python-service --reload --port 8107",
+    "python:test": "python -m pytest python-service/tests -q"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "engines": {
+    "node": ">=20.19.0",
+    "npm": ">=10.0.0"
+  },
+  "description": "An independent Stripe invoice portal MVP for retrieving authorized invoice records, editing customer-facing invoice details, generating PDF copies, and keeping billing documents organized."
+}

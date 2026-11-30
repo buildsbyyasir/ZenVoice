@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Organization {
+  id          String         @id @default(cuid())
+  name        String
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  users       User[]
+  invoices Invoice[]
+  children    ChildRecord[]
+  activities  Activity[]
+}
+
+model User {
+  id           String       @id @default(cuid())
+  orgId        String
+  name         String
+  email        String       @unique
+  passwordHash String
+  role         String       @default("owner")
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  activities   Activity[]
+  @@index([orgId])
+}
+
+model Invoice {
+  id          String         @id @default(cuid())
+  orgId       String
+  title       String         @db.VarChar(180)
+  status      String         @default("draft") @db.VarChar(40)
+  priority    String         @default("normal") @db.VarChar(20)
+  description String?        @db.Text
+  metadata    Json?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  children    ChildRecord[]
+  activities  Activity[]
+  @@index([orgId, status])
+  @@index([orgId, updatedAt])
+  @@map("invoices")
+}
+
+model ChildRecord {
+  id          String         @id @default(cuid())
+  orgId       String
+  parentId    String?
+  kind        String         @db.VarChar(60)
+  title       String         @db.VarChar(180)
+  status      String         @default("open") @db.VarChar(40)
+  description String?        @db.Text
+  metadata    Json?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  parent      Invoice?       @relation(fields: [parentId], references: [id], onDelete: SetNull)
+  @@index([orgId, kind])
+  @@index([orgId, parentId])
+}
+
+model Activity {
+  id          String         @id @default(cuid())
+  orgId       String
+  recordId    String?
+  actorId     String?
+  action      String         @db.VarChar(60)
+  details     String?        @db.Text
+  createdAt   DateTime       @default(now())
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  record      Invoice?       @relation(fields: [recordId], references: [id], onDelete: SetNull)
+  actor       User?          @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  @@index([orgId, createdAt])
+}

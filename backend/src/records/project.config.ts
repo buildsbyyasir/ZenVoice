@@ -1,0 +1,26 @@
+export const project = {
+  name: "ZenVoice",
+  tagline: "A self-service invoice experience for Stripe-powered businesses.",
+  description: "An independent Stripe invoice portal MVP for retrieving authorized invoice records, editing customer-facing invoice details, generating PDF copies, and keeping billing documents organized.",
+  entity: "Invoice",
+  plural: "Invoices",
+  statuses: ["draft", "open", "paid", "overdue", "void", "archived"],
+  defaultStatus: "draft",
+  actions: [
+    { key: "issue", label: "Issue invoice", status: "open" },
+    { key: "mark_paid", label: "Mark paid", status: "paid" },
+    { key: "mark_overdue", label: "Mark overdue", status: "overdue" },
+    { key: "void", label: "Void invoice", status: "void" },
+    { key: "archive", label: "Archive", status: "archived" },
+  ],
+  fields: [
+    { key: "stripeInvoiceId", label: "Stripe invoice ID", type: "text" },
+    { key: "customerEmail", label: "Customer email", type: "email" },
+    { key: "currency", label: "Currency", type: "text" },
+    { key: "amountDue", label: "Amount due", type: "number" },
+    { key: "dueDate", label: "Due date", type: "date" },
+    { key: "taxId", label: "Customer tax ID", type: "text" },
+  ],
+  children: ["Invoice line items", "Stripe events", "PDF versions", "Customer adjustments", "Payment receipts"],
+  delegate: "invoice",
+} as const;
